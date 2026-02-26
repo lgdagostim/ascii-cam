@@ -7,14 +7,18 @@ const asciiOutput = ref('')
 const isStreaming = ref(false)
 const errorMessage = ref('')
 const asciiColor = ref('#10b981')
-const asciiSize = ref<AsciiSize>({ label: 'M', cols: 150, rows: 75 })
+const asciiSize = ref<AsciiSize>({ label: 'M', cols: 150 })
+const videoAspect = ref(16 / 9) // fallback, updated after camera starts
 let animationId: number | null = null
 
 // ASCII chars from darkest to brightest
 const ASCII_CHARS = '@#S%?*+;:,. '
 
+// Monospace chars are ~2.1x taller than wide at our font-size/line-height settings.
+// We compensate so the output matches the camera's real aspect ratio.
+const CHAR_ASPECT = 0.45
 const COLS = computed(() => asciiSize.value.cols)
-const ROWS = computed(() => asciiSize.value.rows)
+const ROWS = computed(() => Math.round(COLS.value / videoAspect.value * CHAR_ASPECT))
 
 function pixelToAscii(r: number, g: number, b: number): string {
   const brightness = (0.299 * r + 0.587 * g + 0.114 * b) / 255
@@ -72,6 +76,10 @@ async function startCamera() {
     })
 
     await video.play()
+
+    // Capture real camera aspect ratio for proper ASCII proportions
+    videoAspect.value = video.videoWidth / video.videoHeight || 16 / 9
+
     isStreaming.value = true
     renderFrame()
   }

@@ -2,7 +2,6 @@
 export interface AsciiSize {
   label: string
   cols: number
-  rows: number
 }
 
 const props = defineProps<{
@@ -14,10 +13,10 @@ const emit = defineEmits<{
 }>()
 
 const sizes: AsciiSize[] = [
-  { label: 'S', cols: 80, rows: 40 },
-  { label: 'M', cols: 150, rows: 75 },
-  { label: 'L', cols: 200, rows: 100 },
-  { label: 'XL', cols: 260, rows: 130 },
+  { label: 'S', cols: 80 },
+  { label: 'M', cols: 150 },
+  { label: 'L', cols: 200 },
+  { label: 'XL', cols: 260 },
 ]
 </script>
 
@@ -26,7 +25,7 @@ const sizes: AsciiSize[] = [
     <span class="size-picker-label">Tamanho</span>
     <div class="size-options">
       <button v-for="size in sizes" :key="size.label" class="size-btn"
-        :class="{ active: modelValue.label === size.label }" :title="`${size.cols}×${size.rows} caracteres`"
+        :class="{ active: modelValue.label === size.label }" :title="`${size.cols} colunas`"
         @click="emit('update:modelValue', size)">
         {{ size.label }}
       </button>
