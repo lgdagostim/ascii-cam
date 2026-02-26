@@ -1,75 +1,67 @@
-# Nuxt Minimal Starter
+# ASCII Cam 📷
 
-Look at the [Nuxt documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
+Aplicativo web que captura a imagem da sua webcam em tempo real e a converte em arte ASCII diretamente no navegador — sem backend, sem instalação extra.
 
-## Setup
+## Funcionalidades
 
-Make sure to install dependencies:
+- 🎥 **Feed ao vivo** — acessa a webcam via `getUserMedia` com espelhamento horizontal
+- 🔡 **Conversão ASCII em tempo real** — mapeamento de brilho por pixel para caracteres em ~60 fps
+- 🎨 **Seletor de cor** — 8 cores predefinidas (Verde Matrix, Âmbar, Ciano, Rosa e mais)
+- 📐 **Seletor de tamanho** — 4 resoluções (S / M / L / XL) com cálculo automático de linhas baseado no aspect ratio real da câmera
+
+## Stack
+
+- [Nuxt 4](https://nuxt.com) + Vue 3 (Composition API / `<script setup>`)
+- TypeScript
+- CSS puro (sem frameworks de UI)
+
+## Desenvolvimento local
+
+### Pré-requisitos
+
+- Node.js ≥ 18
+- [pnpm](https://pnpm.io)
+
+### Instalação
 
 ```bash
-# npm
-npm install
-
-# pnpm
 pnpm install
-
-# yarn
-yarn install
-
-# bun
-bun install
 ```
 
-## Development Server
-
-Start the development server on `http://localhost:3000`:
+### Servidor de desenvolvimento
 
 ```bash
-# npm
-npm run dev
-
-# pnpm
 pnpm dev
-
-# yarn
-yarn dev
-
-# bun
-bun run dev
 ```
 
-## Production
+A aplicação estará disponível em `http://localhost:3000`.
 
-Build the application for production:
+> O browser solicitará permissão de acesso à câmera ao abrir a página.
+
+### Build de produção
 
 ```bash
-# npm
-npm run build
-
-# pnpm
 pnpm build
-
-# yarn
-yarn build
-
-# bun
-bun run build
 ```
 
-Locally preview production build:
+### Preview do build
 
 ```bash
-# npm
-npm run preview
-
-# pnpm
 pnpm preview
-
-# yarn
-yarn preview
-
-# bun
-bun run preview
 ```
 
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+## Estrutura relevante
+
+```
+app/
+├── components/
+│   ├── Camera.vue       # Captura da webcam + renderização ASCII
+│   ├── ColorPicker.vue  # Seletor de cor do desenho
+│   ├── SizePicker.vue   # Seletor de resolução ASCII
+│   └── Navbar.vue       # Barra de navegação
+├── pages/
+│   └── index.vue        # Página principal
+└── layouts/
+    └── default.vue      # Layout global
+nuxt.config.ts
+```
