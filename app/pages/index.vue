@@ -4,7 +4,7 @@
 
 <template>
   <div class="page-index">
-    <div class="app-container">
+    <div class="container">
       <Camera />
     </div>
   </div>
@@ -18,7 +18,7 @@
   padding-top: 1.5rem;
 }
 
-.app-container {
+.container {
   width: 100%;
   max-width: 900px;
 }

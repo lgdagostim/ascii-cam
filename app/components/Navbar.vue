@@ -1,7 +1,3 @@
-<script setup lang="ts">
-// Navbar component
-</script>
-
 <template>
   <nav class="navbar">
     <div class="container">
