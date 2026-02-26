@@ -1,16 +1,20 @@
 <script setup lang="ts">
+import type { AsciiSize } from './SizePicker.vue'
+
 const videoRef = ref<HTMLVideoElement | null>(null)
 const canvasRef = ref<HTMLCanvasElement | null>(null)
 const asciiOutput = ref('')
 const isStreaming = ref(false)
 const errorMessage = ref('')
+const asciiColor = ref('#10b981')
+const asciiSize = ref<AsciiSize>({ label: 'M', cols: 150, rows: 75 })
 let animationId: number | null = null
 
 // ASCII chars from darkest to brightest
 const ASCII_CHARS = '@#S%?*+;:,. '
 
-const COLS = 100  // horizontal resolution
-const ROWS = 50   // vertical resolution
+const COLS = computed(() => asciiSize.value.cols)
+const ROWS = computed(() => asciiSize.value.rows)
 
 function pixelToAscii(r: number, g: number, b: number): string {
   const brightness = (0.299 * r + 0.587 * g + 0.114 * b) / 255
@@ -26,22 +30,25 @@ function renderFrame() {
     return
   }
 
+  const cols = COLS.value
+  const rows = ROWS.value
+
   const ctx = canvas.getContext('2d')!
-  canvas.width = COLS
-  canvas.height = ROWS
+  canvas.width = cols
+  canvas.height = rows
 
   // Mirror horizontally (selfie-cam feel)
   ctx.save()
-  ctx.translate(COLS, 0)
+  ctx.translate(cols, 0)
   ctx.scale(-1, 1)
-  ctx.drawImage(video, 0, 0, COLS, ROWS)
+  ctx.drawImage(video, 0, 0, cols, rows)
   ctx.restore()
 
-  const imageData = ctx.getImageData(0, 0, COLS, ROWS).data
+  const imageData = ctx.getImageData(0, 0, cols, rows).data
   let result = ''
-  for (let y = 0; y < ROWS; y++) {
-    for (let x = 0; x < COLS; x++) {
-      const idx = (y * COLS + x) * 4
+  for (let y = 0; y < rows; y++) {
+    for (let x = 0; x < cols; x++) {
+      const idx = (y * cols + x) * 4
       result += pixelToAscii(imageData[idx]!, imageData[idx + 1]!, imageData[idx + 2]!)
     }
     result += '\n'
@@ -95,32 +102,66 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <div class="camera-box" :class="{ streaming: isStreaming }">
-    <!-- Hidden elements used for capture only -->
-    <video ref="videoRef" class="hidden-video" autoplay playsinline muted />
-    <canvas ref="canvasRef" class="hidden-canvas" />
-
-    <!-- ASCII output -->
-    <pre v-if="isStreaming" class="ascii-display">{{ asciiOutput }}</pre>
-
-    <!-- Loading state -->
-    <div v-if="!isStreaming && !errorMessage" class="camera-idle">
-      <div class="icon-camera">📷</div>
-      <p>Acessando câmera...</p>
+  <div class="camera-wrapper">
+    <!-- Toolbar - above the camera -->
+    <div v-if="isStreaming" class="toolbar">
+      <SizePicker v-model="asciiSize" />
+      <div class="toolbar-divider" />
+      <ColorPicker v-model="asciiColor" />
     </div>
 
-    <!-- Error state -->
-    <div v-if="errorMessage" class="camera-error">
-      <div class="icon-error">⚠️</div>
-      <p>{{ errorMessage }}</p>
-      <button class="retry-btn" @click="startCamera">
-        Tentar novamente
-      </button>
+    <div class="camera-box" :class="{ streaming: isStreaming }">
+      <!-- Hidden elements used for capture only -->
+      <video ref="videoRef" class="hidden-video" autoplay playsinline muted />
+      <canvas ref="canvasRef" class="hidden-canvas" />
+
+      <!-- ASCII output -->
+      <pre v-if="isStreaming" class="ascii-display" :style="{ color: asciiColor }">{{ asciiOutput }}</pre>
+
+      <!-- Loading state -->
+      <div v-if="!isStreaming && !errorMessage" class="camera-idle">
+        <div class="icon-camera">📷</div>
+        <p>Acessando câmera...</p>
+      </div>
+
+      <!-- Error state -->
+      <div v-if="errorMessage" class="camera-error">
+        <div class="icon-error">⚠️</div>
+        <p>{{ errorMessage }}</p>
+        <button class="retry-btn" @click="startCamera">
+          Tentar novamente
+        </button>
+      </div>
     </div>
   </div>
 </template>
 
 <style scoped>
+.camera-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  width: 100%;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  padding: 0.4rem 0.75rem;
+  background: #111;
+  border: 1px solid #222;
+  border-radius: 10px;
+  margin-bottom: 0.4rem;
+}
+
+.toolbar-divider {
+  width: 1px;
+  height: 1rem;
+  background: #333;
+}
+
 .camera-box {
   display: flex;
   justify-content: center;
@@ -136,7 +177,7 @@ onUnmounted(() => {
 }
 
 .camera-box.streaming {
-  border-color: #10b981;
+  border-color: #1a3d2e;
   border-style: solid;
 }
 
@@ -155,11 +196,11 @@ onUnmounted(() => {
   font-family: 'Courier New', Courier, monospace;
   font-size: 0.45rem;
   line-height: 1.1;
-  color: #10b981;
   white-space: pre;
   margin: 0;
   letter-spacing: 0.05em;
   user-select: none;
+  transition: color 0.2s ease;
 }
 
 .camera-idle,
