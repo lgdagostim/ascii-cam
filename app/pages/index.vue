@@ -3,23 +3,9 @@
 </script>
 
 <template>
-  <div class="page-index">
-    <div class="container">
+  <div class="flex flex-col items-center pt-6">
+    <div class="w-full max-w-225">
       <Camera />
     </div>
   </div>
 </template>
-
-<style scoped>
-.page-index {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding-top: 1.5rem;
-}
-
-.container {
-  width: 100%;
-  max-width: 900px;
-}
-</style>

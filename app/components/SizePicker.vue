@@ -21,60 +21,17 @@ const sizes: AsciiSize[] = [
 </script>
 
 <template>
-  <div class="size-picker">
-    <span class="size-picker-label">Tamanho</span>
-    <div class="size-options">
-      <button v-for="size in sizes" :key="size.label" class="size-btn"
-        :class="{ active: modelValue.label === size.label }" :title="`${size.cols} colunas`"
+  <div class="flex items-center gap-2">
+    <span class="text-xs text-zinc-500 uppercase tracking-widest whitespace-nowrap font-semibold">
+      Tamanho
+    </span>
+    <div class="flex gap-1">
+      <button v-for="size in sizes" :key="size.label" :title="`${size.cols} colunas`"
+        class="px-2 py-0.5 text-xs font-semibold text-zinc-500 bg-transparent border border-[#333] rounded-md cursor-pointer tracking-wider transition-all duration-150 hover:text-zinc-200 hover:border-[#555]"
+        :class="modelValue.label === size.label ? 'text-zinc-200 bg-[#1f1f1f] border-[#555]' : ''"
         @click="emit('update:modelValue', size)">
         {{ size.label }}
       </button>
     </div>
   </div>
 </template>
-
-<style scoped>
-.size-picker {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-}
-
-.size-picker-label {
-  font-size: 0.75rem;
-  color: #71717a;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  white-space: nowrap;
-  font-weight: 600;
-}
-
-.size-options {
-  display: flex;
-  gap: 0.3rem;
-}
-
-.size-btn {
-  padding: 0.2rem 0.55rem;
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: #71717a;
-  background: transparent;
-  border: 1px solid #333;
-  border-radius: 6px;
-  cursor: pointer;
-  transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
-  letter-spacing: 0.03em;
-}
-
-.size-btn:hover {
-  color: #e4e4e7;
-  border-color: #555;
-}
-
-.size-btn.active {
-  color: #e4e4e7;
-  background: #1f1f1f;
-  border-color: #555;
-}
-</style>

@@ -20,57 +20,25 @@ const colors = [
 </script>
 
 <template>
-  <div class="color-picker">
-    <span class="color-picker-label">Cor</span>
-    <div class="swatches">
-      <button v-for="color in colors" :key="color.value" class="swatch" :class="{ active: modelValue === color.value }"
-        :title="color.label" :style="{ '--swatch-color': color.value }"
+  <div class="flex items-center gap-3">
+    <span class="text-xs text-zinc-500 uppercase tracking-widest whitespace-nowrap font-semibold">
+      Cor
+    </span>
+    <div class="flex gap-1.5 flex-wrap">
+      <button v-for="color in colors" :key="color.value" :title="color.label"
+        :style="{ '--swatch-color': color.value, backgroundColor: color.value }"
+        class="w-5 h-5 rounded-full border-2 cursor-pointer p-0 transition-all duration-150 border-transparent hover:scale-125"
+        :class="modelValue === color.value ? 'scale-110 border-white' : ''" style="box-shadow: none;"
+        @mouseenter="(e) => { if (modelValue !== color.value) (e.target as HTMLElement).style.boxShadow = `0 0 6px ${color.value}` }"
+        @mouseleave="(e) => { if (modelValue !== color.value) (e.target as HTMLElement).style.boxShadow = 'none' }"
         @click="emit('update:modelValue', color.value)" />
     </div>
   </div>
 </template>
 
 <style scoped>
-.color-picker {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-}
-
-.color-picker-label {
-  font-size: 0.75rem;
-  color: #71717a;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  white-space: nowrap;
-  font-weight: 600;
-}
-
-.swatches {
-  display: flex;
-  gap: 0.4rem;
-  flex-wrap: wrap;
-}
-
-.swatch {
-  width: 1.25rem;
-  height: 1.25rem;
-  border-radius: 50%;
-  background-color: var(--swatch-color);
-  border: 2px solid transparent;
-  cursor: pointer;
-  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
-  padding: 0;
-}
-
-.swatch:hover {
-  transform: scale(1.2);
-  box-shadow: 0 0 6px var(--swatch-color);
-}
-
-.swatch.active {
-  border-color: #fff;
-  transform: scale(1.15);
+/* Active swatch glow — requires knowing the runtime color value, not expressible in pure Tailwind */
+button[style*='--swatch-color'].scale-110 {
   box-shadow: 0 0 8px var(--swatch-color);
 }
 </style>

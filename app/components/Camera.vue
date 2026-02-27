@@ -110,141 +110,44 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <div class="camera-wrapper">
+  <div class="flex flex-col gap-2.5 w-full">
     <!-- Toolbar - above the camera -->
-    <div v-if="isStreaming" class="toolbar">
+    <div v-if="isStreaming"
+      class="flex items-center justify-end gap-3 px-3 py-1.5 bg-[#111] border border-[#222] rounded-[10px] mb-1">
       <SizePicker v-model="asciiSize" />
-      <div class="toolbar-divider" />
+      <div class="w-px h-4 bg-[#333]" />
       <ColorPicker v-model="asciiColor" />
     </div>
 
-    <div class="camera-box" :class="{ streaming: isStreaming }">
+    <div
+      class="flex justify-center items-center min-h-100 border-2 border-dashed border-[#333] rounded-2xl bg-[#0a0a0a] overflow-hidden transition-colors duration-300 relative p-4"
+      :class="isStreaming ? 'border-solid border-[#1a3d2e]' : ''">
       <!-- Hidden elements used for capture only -->
-      <video ref="videoRef" class="hidden-video" autoplay playsinline muted />
-      <canvas ref="canvasRef" class="hidden-canvas" />
+      <video ref="videoRef" class="absolute invisible w-px h-px overflow-hidden pointer-events-none" autoplay
+        playsinline muted />
+      <canvas ref="canvasRef" class="absolute invisible w-px h-px overflow-hidden pointer-events-none" />
 
       <!-- ASCII output -->
-      <pre v-if="isStreaming" class="ascii-display" :style="{ color: asciiColor }">{{ asciiOutput }}</pre>
+      <pre v-if="isStreaming"
+        class="font-mono text-[0.45rem] leading-[1.1] whitespace-pre m-0 tracking-[0.05em] select-none transition-colors duration-200"
+        :style="{ color: asciiColor }">{{ asciiOutput }}</pre>
 
       <!-- Loading state -->
-      <div v-if="!isStreaming && !errorMessage" class="camera-idle">
-        <div class="icon-camera">📷</div>
-        <p>Acessando câmera...</p>
+      <div v-if="!isStreaming && !errorMessage" class="flex flex-col items-center gap-4">
+        <div class="text-[4rem] opacity-50">📷</div>
+        <p class="text-zinc-500 text-lg text-center m-0">Acessando câmera...</p>
       </div>
 
       <!-- Error state -->
-      <div v-if="errorMessage" class="camera-error">
-        <div class="icon-error">⚠️</div>
-        <p>{{ errorMessage }}</p>
-        <button class="retry-btn" @click="startCamera">
+      <div v-if="errorMessage" class="flex flex-col items-center gap-4">
+        <div class="text-[4rem] opacity-50">⚠️</div>
+        <p class="text-zinc-500 text-lg text-center m-0">{{ errorMessage }}</p>
+        <button
+          class="mt-2 px-5 py-2 bg-blue-700 hover:bg-blue-600 text-white border-none rounded-lg text-sm cursor-pointer transition-colors duration-200"
+          @click="startCamera">
           Tentar novamente
         </button>
       </div>
     </div>
   </div>
 </template>
-
-<style scoped>
-.camera-wrapper {
-  display: flex;
-  flex-direction: column;
-  gap: 0.6rem;
-  width: 100%;
-}
-
-.toolbar {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 0.75rem;
-  padding: 0.4rem 0.75rem;
-  background: #111;
-  border: 1px solid #222;
-  border-radius: 10px;
-  margin-bottom: 0.4rem;
-}
-
-.toolbar-divider {
-  width: 1px;
-  height: 1rem;
-  background: #333;
-}
-
-.camera-box {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  min-height: 400px;
-  border: 2px dashed #333;
-  border-radius: 16px;
-  background-color: #0a0a0a;
-  overflow: hidden;
-  transition: border-color 0.3s ease;
-  position: relative;
-  padding: 1rem;
-}
-
-.camera-box.streaming {
-  border-color: #1a3d2e;
-  border-style: solid;
-}
-
-/* Keep video/canvas in layout but invisible so the browser still renders frames */
-.hidden-video,
-.hidden-canvas {
-  position: absolute;
-  visibility: hidden;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.ascii-display {
-  font-family: 'Courier New', Courier, monospace;
-  font-size: 0.45rem;
-  line-height: 1.1;
-  white-space: pre;
-  margin: 0;
-  letter-spacing: 0.05em;
-  user-select: none;
-  transition: color 0.2s ease;
-}
-
-.camera-idle,
-.camera-error {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1rem;
-}
-
-.icon-camera,
-.icon-error {
-  font-size: 4rem;
-  opacity: 0.5;
-}
-
-.camera-idle p,
-.camera-error p {
-  color: #71717a;
-  font-size: 1.1rem;
-  text-align: center;
-}
-
-.retry-btn {
-  margin-top: 0.5rem;
-  padding: 0.5rem 1.25rem;
-  background: #1d4ed8;
-  color: #fff;
-  border: none;
-  border-radius: 8px;
-  font-size: 0.95rem;
-  cursor: pointer;
-  transition: background 0.2s ease;
-}
-
-.retry-btn:hover {
-  background: #2563eb;
-}
-</style>
