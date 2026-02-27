@@ -1,6 +1,6 @@
 # ASCII Cam 📷
 
-Aplicativo web que captura a imagem da sua webcam em tempo real e a converte em arte ASCII diretamente no navegador — sem backend, sem instalação extra.
+Aplicativo web que captura a imagem da sua webcam em tempo real e a converte em arte ASCII diretamente no navegador.
 
 **[▶ Demo](https://ascii-cam-lg.vercel.app/)**
 
