@@ -15,6 +15,9 @@ export default defineNuxtConfig({
       title: 'ASCII Cam 📷',
       meta: [
         { name: 'description', content: 'Aplicativo para converter a imagem da sua câmera/webcam em desenhos ASCII em tempo real.' }
+      ],
+      link: [
+        { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }
       ]
     }
   },
