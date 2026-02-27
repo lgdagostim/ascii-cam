@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <!-- Camera body -->
+  <rect x="2" y="11" width="28" height="18" rx="3" fill="#10b981"/>
+  <!-- Viewfinder bump -->
+  <path d="M11 11V8a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v3" fill="#0d9969"/>
+  <!-- Lens outer -->
+  <circle cx="16" cy="20" r="6.5" fill="#064e3b"/>
+  <!-- Lens mid -->
+  <circle cx="16" cy="20" r="4.5" fill="#0f172a"/>
+  <!-- Lens inner glow -->
+  <circle cx="16" cy="20" r="2.5" fill="#10b981" opacity="0.35"/>
+  <!-- Flash -->
+  <rect x="4.5" y="14" width="4" height="2.5" rx="1" fill="white" opacity="0.7"/>
+</svg>

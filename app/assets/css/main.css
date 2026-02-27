@@ -1,0 +1,19 @@
+@import 'tailwindcss';
+
+/* Override Tailwind's dark: variant to use .dark class on <html> instead of prefers-color-scheme */
+@variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  html,
+  body {
+    /* Light mode defaults */
+    background-color: #fafafa;
+    color: #18181b;
+  }
+
+  html.dark,
+  html.dark body {
+    background-color: #0d0d0d;
+    color: #ececec;
+  }
+}
