@@ -11,6 +11,10 @@ const asciiSize = ref<AsciiSize>({ label: 'M', cols: 150 })
 const videoAspect = ref(16 / 9) // fallback, updated after camera starts
 let animationId: number | null = null
 
+const colorMode = useColorMode()
+// In light mode, darken ASCII colors so they stay legible on a white background
+const asciiFilter = computed(() => colorMode.value === 'dark' ? 'none' : 'brightness(0.2)')
+
 // ASCII chars from darkest to brightest
 const ASCII_CHARS = '@#S%?*+;:,. '
 
@@ -113,15 +117,15 @@ onUnmounted(() => {
   <div class="flex flex-col gap-2.5 w-full">
     <!-- Toolbar - above the camera -->
     <div v-if="isStreaming"
-      class="flex items-center justify-end gap-3 px-3 py-1.5 bg-[#111] border border-[#222] rounded-[10px] mb-1">
+      class="flex items-center justify-end gap-3 px-3 py-1.5 bg-zinc-100 dark:bg-[#111] border border-zinc-200 dark:border-[#222] rounded-[10px] mb-1">
       <SizePicker v-model="asciiSize" />
-      <div class="w-px h-4 bg-[#333]" />
+      <div class="w-px h-4 bg-zinc-300 dark:bg-[#333]" />
       <ColorPicker v-model="asciiColor" />
     </div>
 
     <div
-      class="flex justify-center items-center min-h-100 border-2 border-dashed border-[#333] rounded-2xl bg-[#0a0a0a] overflow-hidden transition-colors duration-300 relative p-4"
-      :class="isStreaming ? 'border-solid border-[#1a3d2e]' : ''">
+      class="flex justify-center items-center min-h-100 border-2 border-dashed border-zinc-300 dark:border-[#333] rounded-2xl bg-zinc-50 dark:bg-[#0a0a0a] overflow-hidden transition-colors duration-300 relative p-4"
+      :class="isStreaming ? 'border-solid border-emerald-700 dark:border-[#1a3d2e]' : ''">
       <!-- Hidden elements used for capture only -->
       <video ref="videoRef" class="absolute invisible w-px h-px overflow-hidden pointer-events-none" autoplay
         playsinline muted />
@@ -129,8 +133,8 @@ onUnmounted(() => {
 
       <!-- ASCII output -->
       <pre v-if="isStreaming"
-        class="font-mono text-[0.45rem] leading-[1.1] whitespace-pre m-0 tracking-[0.05em] select-none transition-colors duration-200"
-        :style="{ color: asciiColor }">{{ asciiOutput }}</pre>
+        class="font-mono text-[0.45rem] leading-[1.1] whitespace-pre m-0 tracking-[0.05em] select-none transition-[color,filter] duration-200"
+        :style="{ color: asciiColor, filter: asciiFilter }">{{ asciiOutput }}</pre>
 
       <!-- Loading state -->
       <div v-if="!isStreaming && !errorMessage" class="flex flex-col items-center gap-4">

@@ -4,6 +4,12 @@ import tailwindcss from '@tailwindcss/vite'
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
+  modules: ['@nuxtjs/color-mode'],
+  colorMode: {
+    classSuffix: '',   // adds class="dark" to <html>, not "dark-mode"
+    preference: 'dark',
+    fallback: 'dark',
+  },
   app: {
     head: {
       title: 'ASCII Cam 📷',

@@ -21,14 +21,14 @@ const colors = [
 
 <template>
   <div class="flex items-center gap-3">
-    <span class="text-xs text-zinc-500 uppercase tracking-widest whitespace-nowrap font-semibold">
+    <span class="text-xs text-zinc-500 dark:text-zinc-500 uppercase tracking-widest whitespace-nowrap font-semibold">
       Cor
     </span>
     <div class="flex gap-1.5 flex-wrap">
       <button v-for="color in colors" :key="color.value" :title="color.label"
         :style="{ '--swatch-color': color.value, backgroundColor: color.value }"
         class="w-5 h-5 rounded-full border-2 cursor-pointer p-0 transition-all duration-150 border-transparent hover:scale-125"
-        :class="modelValue === color.value ? 'scale-110 border-white' : ''" style="box-shadow: none;"
+        :class="modelValue === color.value ? 'scale-110 border-white dark:border-white' : ''" style="box-shadow: none;"
         @mouseenter="(e) => { if (modelValue !== color.value) (e.target as HTMLElement).style.boxShadow = `0 0 6px ${color.value}` }"
         @mouseleave="(e) => { if (modelValue !== color.value) (e.target as HTMLElement).style.boxShadow = 'none' }"
         @click="emit('update:modelValue', color.value)" />
